@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ტექნიკური დავალება · ცოკოლი, ოტმოსტკა, ბილიკი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16191C;--slate:#4A5560;--mute:#79848D;--paper:#E7EAEA;--card:#FCFDFD;--line:#C6CDCF;--wet:#1F5460;--alert:#8C2F1F;--ok:#3D6B4A;--warm:#7A5320}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans Georgian",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.65;padding:20px 14px 64px}
+.wrap{max-width:920px;margin:0 auto}
+.stamp{border:1.5px solid var(--ink);background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),var(--card);padding:22px 20px 0;margin-bottom:30px}
+.copy-mark{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;border:1.5px solid var(--wet);color:var(--wet);padding:4px 10px;margin-bottom:14px}
+.stamp h1{font-weight:700;font-size:clamp(23px,5vw,34px);line-height:1.2}
+.stamp h1 em{font-style:normal;color:var(--wet);display:block;font-weight:500;font-size:.62em;margin-top:4px}
+.sub{font-size:12.5px;color:var(--mute);margin-top:10px;padding-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1.5px solid var(--ink);margin:0 -20px}
+.fact{padding:12px 20px 14px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.fact dt{font-size:10.5px;color:var(--mute)}
+.fact dd{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;margin-top:3px;color:var(--wet)}
+.fact dd small{font-family:"Noto Sans Georgian",sans-serif;font-size:12px;color:var(--slate);font-weight:400}
+.rule{display:flex;align-items:baseline;gap:14px;margin:34px 0 14px}
+.rule h2{font-weight:600;font-size:16px;white-space:nowrap}
+.rule span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);font-weight:600}
+.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+.var-bar{border:1.5px solid var(--wet);background:var(--card);padding:16px 18px;margin:32px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.var-bar.b{border-color:var(--warm)}
+.var-bar b{font-weight:700;font-size:21px;color:var(--wet)}
+.var-bar.b b{color:var(--warm)}
+.var-bar span{font-size:12px;color:var(--mute)}
+.var-bar p{flex-basis:100%;font-size:14px;color:var(--slate);margin-top:4px}
+.pos{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wet);padding:15px 18px 17px;margin-bottom:11px}
+.pos.stage{border-left-color:var(--slate)}
+.pos-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--mute)}
+.pos-head h3{font-weight:600;font-size:18px;flex:1;min-width:170px}
+.qty{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--wet);background:rgba(31,84,96,.09);padding:3px 9px;white-space:nowrap}
+.pos ul{list-style:none}
+.pos li{position:relative;padding-left:19px;margin-bottom:7px;font-size:14.5px}
+.pos li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border:1.5px solid var(--slate)}
+.pos li.no::before{border-color:var(--alert);background:linear-gradient(45deg,transparent 43%,var(--alert) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--alert) 43% 57%,transparent 57%)}
+.pos li.no{color:var(--alert)}
+.tag{font-size:10px;font-weight:600;border:1px solid var(--alert);color:var(--alert);padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tag.w{border-color:var(--wet);color:var(--wet)}
+.note{margin-top:11px;padding:10px 12px;background:rgba(74,85,96,.07);font-size:13.5px;color:var(--slate);border-left:2px solid var(--mute)}
+.note b{color:var(--ink);font-weight:600}
+table.gr{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px;margin-bottom:12px}
+table.gr th,table.gr td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.gr th{font-size:11px;letter-spacing:.04em;color:var(--mute);font-weight:600}
+table.gr td.k{font-family:"IBM Plex Mono",monospace;white-space:nowrap;font-weight:600;color:var(--wet)}
+.check{background:var(--card);border:1px solid var(--line);padding:5px 18px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.check label:last-child{border-bottom:none}
+.check input{appearance:none;flex:none;width:17px;height:17px;margin-top:3px;border:1.5px solid var(--slate);background:transparent;cursor:pointer;transition:background .12s,border-color .12s}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+.check input:focus-visible{outline:2px solid var(--wet);outline-offset:2px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--card);border:1px solid var(--line);padding:20px 18px;margin-top:12px}
+.sign div{border-top:1px solid var(--ink);padding-top:8px;margin-top:36px}
+.sign dt{font-size:11px;color:var(--mute)}
+footer{margin-top:32px;font-size:11.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:560px){.sign{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;padding:0;font-size:10.5pt}.pos,.check,.stamp,.sign,table.gr,.var-bar{break-inside:avoid;background:#fff}.stamp{background-image:none}}
+
+nav.toc{background:var(--card);border:1.5px solid var(--ink);padding:18px 20px;margin-bottom:28px}
+nav.toc h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:12px}
+nav.toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px}
+nav.toc li{counter-increment:t;border-bottom:1px dotted var(--line)}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.toc a::before{content:counter(t,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute);font-weight:600}
+nav.toc a:hover{color:var(--wet)}
+nav.toc a:hover::before{color:var(--wet)}
+p.up{margin:14px 0 0;text-align:right}
+p.up a{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+p.up a:hover{color:var(--wet);border-color:var(--wet)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav.toc,p.up{display:none}}
+
+p.lang{margin:-6px 0 12px;font-size:13px;letter-spacing:.04em}
+p.lang a{color:var(--wet);text-decoration:none;border-bottom:1px solid var(--line)}
+p.lang a:hover{border-color:var(--wet)}
+p.lang b{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<header class="stamp">
+  <span class="copy-mark">შემსრულებლის ეგზემპლარი</span>
+  <p class="lang"><a href="ru.html">Рус</a> · <b>ქართ</b></p>
+  <h1>ცოკოლი, ოტმოსტკა, ბილიკი<em>ტექნიკური დავალება</em></h1>
+  <p class="sub">ინდივიდუალური საცხოვრებელი სახლი · ქ. თბილისი</p>
+  <dl class="facts">
+    <div class="fact"><dt>ოტმოსტკა</dt><dd>37,22 <small>კვ.მ</small></dd></div>
+    <div class="fact"><dt>ცოკოლი</dt><dd>~21 <small>კვ.მ</small></dd></div>
+    <div class="fact"><dt>ბორდიური</dt><dd>~58 <small>გრძ.მ</small></dd></div>
+    <div class="fact"><dt>ბილიკი</dt><dd>2,80 × 1,20 <small>მ</small></dd></div>
+    <div class="fact"><dt>ბეტონი ჩამოსხმულია</dt><dd>21.08 <small>2026</small></dd></div>
+  </dl>
+</header>
+
+<nav class="toc">
+  <h2>სარჩევი</h2>
+  <ol>
+    <li><a href="#s01">არსებული მდგომარეობა</a></li>
+    <li><a href="#s02">მოთხოვნები მასალებზე</a></li>
+    <li><a href="#s03">ზოგადი მოთხოვნები სამუშაოებზე</a></li>
+    <li><a href="#s04">სამუშაოების დეტალური აღწერა</a></li>
+    <li><a href="#s05">მიღება-ჩაბარების სია</a></li>
+    <li><a href="#s06">შეთანხმებულია</a></li>
+  </ol>
+</nav>
+
+<section class="pos">
+  <div class="pos-head"><h3>გრაფიკის ორი ვარიანტი</h3></div>
+  <ul>
+    <li>სამუშაოების შემადგენლობა, ტექნოლოგია და მოთხოვნები მასალებზე <b>ორივე ვარიანტში ერთნაირია</b> — განსხვავდება მხოლოდ ეტაპების დროში განაწილება</li>
+    <li><b>ვარიანტი A:</b> ორი ფაზა. შემოდგომა 2026 — კონსტრუქციის დაცვა ზამთრისთვის, გაზაფხული 2027 — საფარები</li>
+    <li><b>ვარიანტი B:</b> ერთი სეზონი. ყველაფერი 2026 წლის ყინვებამდე, მკაცრი უკუქცევის წერტილით</li>
+    <li>შემსრულებელი ითვლის ხარჯთაღრიცხვას ორივეზე და გვთავაზობს იმას, რომელშიც ეტევა ვადებითა და ბიუჯეტით</li>
+  </ul>
+</section>
+
+<div class="rule" id="s01"><span>01</span><h2>არსებული მდგომარეობა</h2></div>
+
+
+<section class="pos">
+  <div class="pos-head"><h3>ობიექტის მდგომარეობა</h3></div>
+  <ul>
+    <li>ოტმოსტკა ჩამოსხმულია მონოლითური ბეტონით, კლასი <b>S25</b>, 2026 წლის 21 აგვისტოს</li>
+    <li>ბეტონის ტენიანი მოვლა პირველ დღეებში არ ჩატარებულა <span class="tag">გასათვალისწინებელია</span></li>
+    <li>გვერდითი ყალიბი ჯერ არ არის მოხსნილი; მოხსნა იგეგმება 28–29 აგვისტოს</li>
+    <li>ფართობი 37,223 კვ.მ, გარე კიდის გაბარიტი 9,10 × 17,54 მ, ზოლის სიგანე ცვალებადია: 0,706 / 0,700 / 0,800 მ</li>
+    <li>კონტური მრავალი გარე და შიდა კუთხით, ღერძული ხაზი ~50 გრძ.მ</li>
+    <li><b>დახრილობა არ არის</b> — ბეტონი ჩამოსხმულია ჰორიზონტალურად <span class="tag">გასათვალისწინებელია</span></li>
+    <li>ცოკოლი: ±0.000 = 377,28; მიწის ნიშნული −0,400 = 376,880. სიმაღლე 0,40 მ, პერიმეტრი 52–54 გრძ.მ</li>
+    <li>სახლის გაბარიტი ღერძებში 7,50 × 16,84 მ, ცოკოლში სავენტილაციო ღიობები არ არის</li>
+    <li>ეზოს ბეტონის მოედანი ფარდულის ქვეშ, 19 კვ.მ — <b>სამუშაოებში არ შედის</b>; შეერთება რჩება საფეხურად</li>
+    <li>წყალშემკრები ღარები და მილები (4–5 ჩამონადენი წერტილი) დამონტაჟებული არ არის</li>
+    <li>ბილიკი ოტმოსტკიდან ჭიშკრამდე: 2,80 × 1,20 მ, ფართობი 3,4 კვ.მ</li>
+    <li>ბილიკის ტრასაზე გრძივი დახრილობა არ არსებობს: ნიშნულები 376,87 და 376,85</li>
+    <li>ჭიშკრისა და ღობის მდებარეობა შეესაბამება ფაქტობრივად აშენებულს</li>
+    <li>ნაკვეთზე არის წყალმომარაგება და 50 მ შლანგი</li>
+  </ul>
+  <div class="note">ბეტონი ჩამოასხა წინა კონტრაქტორმა, ტენიანი მოვლა არ ჩატარებულა. მოცემული შემსრულებელი <b>არ აგებს პასუხს საფუძვლის დეფექტებზე</b>, რომლებიც გამოვლინდება ყალიბის მოხსნისას. მდგომარეობა ფიქსირდება ერთობლივად (ეტაპი Э1), გამოვლენილი დეფექტების შეკეთება ანაზღაურდება ცალკე პოზიციით.</div>
+</section>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<div class="rule" id="s02"><span>02</span><h2>მოთხოვნები მასალებზე</h2></div>
+
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М1</span><h3>ფილა</h3><span class="qty">49 კვ.მ</span></div>
+  <ul>
+    <li>ბეტონის ტროტუარის ფილა ადგილობრივი წარმოების, 40×40 სმ, სისქე 40–50 მმ</li>
+    <li><b>მხოლოდ ვიბროპრესირებული.</b> ვიბროჩამოსხმული დაუშვებელია <span class="tag">კრიტიკული</span></li>
+    <li>წყალშთანთქმა ≤ 6%, ყინვაგამძლეობა არანაკლებ F150 (100 ციკლი)</li>
+    <li>ზედაპირი უხეში, გაუპრიალებელი და გაუხეხავი</li>
+    <li>ოტმოსტკა 45 კვ.მ (37,2 + 20% ჭრაზე), ბილიკი 4 კვ.მ (3,4 + 10%)</li>
+    <li>მთელი პარტია ერთი წარმოების თარიღით: ერთი ტონი, ერთი კალიბრი. ასაკი დაგებისას არანაკლებ 28 დღე-ღამე</li>
+  </ul>
+  <div class="note">ვიბროჩამოსხმული ფილა უფრო გლუვი და იაფია, მაგრამ ყინვაგამძლეობა დაბალია და წვიმაში ცურავს. <b>კითხვა მწარმოებელს ისმება პირდაპირ</b>, პასუხი ფიქსირდება წერილობით.</div>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М2</span><h3>ცოკოლის ქვა</h3><span class="qty">24 კვ.მ</span></div>
+  <ul>
+    <li>„ველური ქვის" ფაქტურის ფილა, ფერი <b>RAL 1015</b>-ის ტონში — ღია სპილოს ძვლის <span class="tag">პროექტით</span></li>
+    <li>შესაფერისია ღია ქართული ტუფი და ქვიშაქვა კრემისფერ-ჩალისფერ ტონებში</li>
+    <li class="no">მუქი ნაცრისფერი ბაზალტი ფერით არ შეესაბამება</li>
+    <li>გარე გამოყენებისთვის ყინვაგამძლეობა სავალდებულოა</li>
+    <li>საკუთხე ელემენტების არსებობა ან ვარგისობა კუთხეების გადასაბმელად</li>
+    <li>ნიმუში შეთანხმდება შესყიდვამდე და შედარდება RAL-ის ვეერს</li>
+  </ul>
+  <div class="note">ღია ცოკოლი მიწასთან — მარკირებადი ზონაა. <b>ჰიდროფობიზაცია აქ სავალდებულოა</b>, ხოლო ქვედა ნიშნული 100 მმ მუშაობს სისუფთავეზეც.</div>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М3</span><h3>ბორდიური და საფუძველი</h3><span class="qty">61 გრძ.მ</span></div>
+  <ul>
+    <li>ბეტონის ვიბროპრესირებული ბორდიური ადგილობრივი წარმოების (Legi, Blokebi, Citadeli), სიმაღლე 200 მმ, სისქე 60 მმ-დან</li>
+    <li>ოტმოსტკა 55 გრძ.მ, ბილიკი 6 გრძ.მ — ერთი პარტიით, ერთი მიწოდებით</li>
+    <li>ბალიშების ბეტონი: ოტმოსტკა ~1,3 კუბ.მ, ბილიკი ~0,15 კუბ.მ</li>
+    <li>გეოტექსტილი სიმკვრივით 150 გ/კვ.მ-დან, ~4 კვ.მ</li>
+    <li>ხრეში ფრაქცია 20–40, ~0,6 კუბ.მ</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М4</span><h3>ხსნარი და წებო</h3><span class="qty">ეტაპების მიხედვით</span></div>
+  <ul>
+    <li>წებო ცოკოლისთვის: კლასი <b>C2</b> EN 12004-ით, მარკირება „ყინვაგამძლე", გარე გამოყენება <span class="tag">კრიტიკული</span></li>
+    <li>წებოს ხარჯი ცოკოლზე 8–10 კგ/კვ.მ; დასაშვებია ადგილობრივი და თურქული შემადგენლობები</li>
+    <li>საგები ფენა: ცემენტი М400/М500 და ოტსევი 1:3, ზელვა ადგილზე. ოტმოსტკა ~1,4 კუბ.მ, ბილიკი ~0,2 კუბ.მ</li>
+    <li>ნაკერების შევსება: იგივე მშრალი ნარევი 1:3</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М5</span><h3>ლითონის ზოლი</h3><span class="qty">58 გრძ.მ</span></div>
+  <ul>
+    <li>ლითონის ზოლი, თუთიით დაფარული პოლიმერული საფარით, თაროს სიგანე 100–150 მმ. დასაშვებია შეკვეთით მოღუნვა</li>
+    <li>სიგრძე 58 გრძ.მ — პერიმეტრი 53 მ პლუს 10%</li>
+    <li>კუთხეები — ქარხნული ელემენტები ან ზუსტი ჩამოჭრა ადგილზე</li>
+    <li>სამაგრები და ჰერმეტიკი შედის პოზიციაში</li>
+    <li class="no">ქვის ბათქაშის ქვეშ შეყვანა ზოლის ნაცვლად არ გამოიყენება</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М6</span><h3>ჰერმეტიკი და გაჟღენთვა</h3><span class="qty">კომპლექტი</span></div>
+  <ul>
+    <li>ჰერმეტიკი <b>პოლიურეთანის</b> ან სილიკონის ნეიტრალური გამყარებით, გარე გამოყენებისთვის</li>
+    <li class="no">აკრილის ჰერმეტიკი დაუშვებელია — არ იჭიმება, სკდება პირველივე ზამთარში</li>
+    <li>ვარიანტი A: ~48 გრძ.მ შემოდგომაზე პლუს ~55 გრძ.მ გაზაფხულზე. ვარიანტი B: ~55 გრძ.მ ერთჯერადად</li>
+    <li>შემავსებელი ლარი: დიამეტრი ნაკერის სიგანეზე 25%-ით მეტი</li>
+    <li>ხრეში ფრაქცია 2–5 წყალგამტანებისთვის, ~20 კგ</li>
+    <li>ჰიდროფობიზირებელი გაჟღენთვა: ცოკოლი და საფარები, ჯამში ~15 ლ, ორ ფენად</li>
+    <li>ადჰეზიური გრუნტი ცოკოლისთვის</li>
+    <li>ჰერმეტიკი და ჰიდროფობიზატორი — იმპორტული, ადგილობრივი ანალოგებით ჩანაცვლება არ განიხილება</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<div class="rule" id="s03"><span>03</span><h2>ზოგადი მოთხოვნები სამუშაოებზე</h2></div>
+<section class="pos">
+  <div class="pos-head"><h3>სამუშაოთა წარმოების ზოგადი წესები</h3></div>
+  <ul>
+    <li>ყველა სიმაღლის ნიშნული ინიშნება <b>ფილის მომავალი ზედაპირიდან</b>, არა ბეტონის ან გრუნტის არსებული დონიდან <span class="tag">კრიტიკული</span></li>
+    <li>ფილის მომავალი ზედაპირი = ბეტონის არსებული ზედაპირი პლუს 70–85 მმ</li>
+    <li>სავალდებულო თანმიმდევრობა: ცოკოლის მოპირკეთება → ლითონის ზოლი → წყალსაწრეტი მილების დაკიდება</li>
+    <li>სავალდებულო თანმიმდევრობა: ბორდიური და ღარები → და მხოლოდ შემდეგ ფილის დაგება</li>
+    <li>ტემპერატურული რეჟიმი: წებოთი სამუშაოები +5 °C-დან, ხსნარზე დაგება +5…+30 °C, ჰიდროფობიზაცია +10 °C-დან</li>
+    <li class="no">პირდაპირ მზეზე სიცხეში სამუშაოები არ სრულდება</li>
+    <li>მასალები შეისყიდება შესყიდვამდე შეთანხმებული ნიმუშებით; პარტია შედარდება ნიმუშს მიღებისას</li>
+    <li>ჭუჭყიანი წყალი გაიყვანება სამუშაო ზონის გარეთ, არა კანალიზაციაში</li>
+    <li>კედლები, ფანჯრები და კარები იცავს ხსნარის შხეფებისგან; დალაგება ყოველდღიური</li>
+    <li>ანაზღაურება ხდება ხელმოწერილი მიღება-ჩაბარების სიის საფუძველზე</li>
+  </ul>
+</section>
+
+<div class="var-bar">
+  <b>ვარიანტი A</b><span>ორი ფაზა · შემოდგომა 2026 + გაზაფხული 2027</span>
+  <p>ბეტონი გადის ზამთარს საფარის დაგებამდე, ბილიკის ხრეშოვანი საფუძველი ასწრებს ბუნებრივ დაჯდომას. საფუძვლის დეფექტები ვლინდება შიშველ ბეტონზე, არა ფილის ქვეშ.</p>
+</div>
+
+<table class="gr">
+  <thead><tr><th>ვადა</th><th>ეტაპები</th><th>შენიშვნა</th></tr></thead>
+  <tbody>
+    <tr><td class="k">28–29.08</td><td>Э1</td><td>ყალიბის მოხსნა, ერთობლივი მიღება, ფოტოფიქსაცია</td></tr>
+    <tr><td class="k">სექტემბერი</td><td>Э2, Э3, Э4</td><td>თხრილი, ცოკოლი, ლითონის ზოლი. წებოთი სამუშაოები +5-ზე მაღლა</td></tr>
+    <tr><td class="k">სექტემბერი–ოქტომბერი</td><td>Э5, Э6, Э7</td><td>წყალარინება დროებითი გამტანით, ბორდიური, ბილიკის საფუძველი</td></tr>
+    <tr><td class="k">ყინვებამდე</td><td>Э7-დამატ.</td><td>კედელ/ოტმოსტკის ნაკერის დროებითი ჰერმეტიზაცია, ~48 გრძ.მ</td></tr>
+    <tr><td class="k">აპრილი–მაისი 2027</td><td>Э8, Э9, Э10, Э11, Э12</td><td>ზამთრის შემდგომი დათვალიერება, ღარები, საფარები, გაჟღენთვა</td></tr>
+  </tbody>
+</table>
+
+<div class="note">კედელსა და ოტმოსტკას შორის ნაკერი ზამთრისთვის ივსება ჰერმეტიკით როგორც დროებითი დაცვა და გაზაფხულზე გადაკეთდება ახალ დონეზე. ღია ნაკერით ზამთრის გატარება დაუშვებელია.</div>
+
+<div class="var-bar b">
+  <b>ვარიანტი B</b><span>ერთი სეზონი · 2026 წლის ყინვებამდე</span>
+  <p>შესაძლებელია არჩეული ტექნოლოგიის წყალობით: ხსნარი ხსნის საფარის კავშირს საფუძველთან, ამიტომ ბეტონის მიმდინარე შეკუმშვა ფილას არ ანგრევს. წებოზე დაჯდომით ეს ვარიანტი დაუშვებელი იქნებოდა.</p>
+</div>
+
+<table class="gr">
+  <thead><tr><th>ვადა</th><th>ეტაპები</th><th>შენიშვნა</th></tr></thead>
+  <tbody>
+    <tr><td class="k">28–29.08</td><td>Э1</td><td>ყალიბის მოხსნა, ერთობლივი მიღება, ფოტოფიქსაცია</td></tr>
+    <tr><td class="k">სექტემბერი</td><td>Э2, Э3, Э4, Э5</td><td>თხრილი, ცოკოლი, ლითონის ზოლი, წყალარინება</td></tr>
+    <tr><td class="k">05.10-მდე</td><td>Э6, Э7, Э8, Э9</td><td>ბორდიური, ბილიკის საფუძველი, დეფექტების შეკეთება, ღარები</td></tr>
+    <tr><td class="k">არაუადრეს 18.09</td><td>Э10</td><td>28 დღე-ღამე ჩამოსხმიდან — უფრო ადრე დაუშვებელია</td></tr>
+    <tr><td class="k">დაწყება 20.10-მდე</td><td>Э10, Э11</td><td>უკუქცევის წერტილი: თუ არ დაიწყო — გადადის ვარიანტ A-ზე</td></tr>
+    <tr><td class="k">30.10-მდე</td><td>Э10, Э11</td><td>დაგების დასრულება. ხსნარს სჭირდება 3–4 კვირა მდგრადი პლიუსი</td></tr>
+    <tr><td class="k">ამინდის მიხედვით</td><td>Э12</td><td>+10-ზე და მშრალ ამინდში. წინააღმდეგ შემთხვევაში გაზაფხულზე</td></tr>
+  </tbody>
+</table>
+
+<section class="pos stage">
+  <div class="pos-head"><h3>ვარიანტ B-ის პირობები</h3></div>
+  <ul>
+    <li><b>უკუქცევის წერტილი 20 ოქტომბერი.</b> თუ ოტმოსტკის დაგება ამ თარიღისთვის არ დაწყებულა — სამუშაოები გადადის აპრილზე ვარიანტ A-ს მიხედვით <span class="tag">კრიტიკული</span></li>
+    <li class="no">არგუმენტი „სამ დღეში მოვასწრებთ" ნოემბერში არ მიიღება: ახალ ხსნარს პირველივე ღამის ყინვა შლის</li>
+    <li>კედელთან ნაკერის დროებითი ჰერმეტიზაცია არ სრულდება — ნაკერი მაშინვე კეთდება საბოლოო</li>
+    <li>ზამთრის შემდგომი დათვალიერება საჭირო არ არის; Э8 სრულდება Э1-ის შედეგებით</li>
+    <li>ჰიდროფობიზაცია შესაძლოა გადავიდეს გაზაფხულზე ვალდებულებების დარღვევის გარეშე</li>
+  </ul>
+</section>
+
+
+
+<section class="pos">
+  <div class="pos-head"><h3>დამკვეთი უზრუნველყოფს</h3></div>
+  <ul>
+    <li>ობიექტზე დაშვებას, წყალმომარაგების წერტილს და 50 მ შლანგს, ელექტროკვებას</li>
+    <li>ქვის, ფილისა და ზოლის ფერის ნიმუშების შეთანხმებას შესყიდვამდე</li>
+    <li>მასალების ანაზღაურებას ჩეკების ან შეთანხმებული ანგარიშფაქტურის მიხედვით</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><h3>შემსრულებელი უზრუნველყოფს</h3></div>
+  <ul>
+    <li>ინსტრუმენტს, მათ შორის ტკეპნის აპარატს და ბეტონის ფილის ჭრის აღჭურვილობას</li>
+    <li>კედლების, ფანჯრებისა და კარების დაცვას ხსნარის შხეფებისგან</li>
+    <li>ყოველდღიურ დალაგებას და ნარჩენების გატანას</li>
+    <li>ჭუჭყიანი წყლის გაყვანას სამუშაო ზონის გარეთ, არა კანალიზაციაში</li>
+    <li>ჩეკებს ყველა შეძენილ მასალაზე</li>
+    <li>პასუხისმგებლობას საკუთარ სამუშაოებზე; Э1-ზე დაფიქსირებული საფუძვლის დეფექტები მის ზონას არ განეკუთვნება</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<div class="rule" id="s04"><span>04</span><h2>სამუშაოების დეტალური აღწერა</h2></div>
+
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э1</span><h3>ყალიბის მოხსნა და საფუძვლის ერთობლივი მიღება</h3><span class="qty">28–29.08.2026</span></div>
+  <ul>
+    <li>მოხსნამდე ფიცარი გარედან დაისველოს წყლით, დაყოვნდეს 30 წუთი</li>
+    <li>მოწყვეტა გვერდზე, ტორსის პარალელურად, სექციებად <span class="tag">კრიტიკული</span></li>
+    <li class="no">ბერკეტით მოწყვეტა ბეტონის კიდეზე დაყრდნობით დაუშვებელია — ტორსი ჩამოიმტვრევა, სადაც დადგება ბორდიური</li>
+    <li>მოხსნის შემდეგ ტორსის დატენიანება გაგრძელდეს კიდევ 3 დღე-ღამე</li>
+    <li>ერთობლივი დათვალიერება და ფოტოფიქსაცია თარიღით: შეკუმშვის ბზარები, ფორები, მტვრიანი ფენა, გეომეტრიის გადახრები</li>
+    <li>დაფიქსირებული მდგომარეობა არის საწყისი პირობა და არ განეკუთვნება შემსრულებლის სამუშაოებს</li>
+  </ul>
+  <div class="note">თმისებრი ბზარების ბადე და სუსტი მტვრიანი ფენა არჩეული ტექნოლოგიისთვის უმნიშვნელოა: ისინი გადაიფარება ხსნარის 30–44 მმ ფენით. ყურადღებას საჭიროებს <b>გამჭოლი განივი ბზარები, რომლებიც ჩანს ცალკე ხაზად</b> — ისინი გაიხსნება და შეივსება სარემონტო შემადგენლობით დაგებამდე.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э2</span><h3>თხრილი ოტმოსტკის ბორდიურისთვის</h3><span class="qty">~52 გრძ.მ</span></div>
+  <ul>
+    <li>თხრილი უშუალოდ ოტმოსტკის გარე ტორსთან: სიგანე ~25 სმ, სიღრმე 15–20 სმ</li>
+    <li>ფსკერის ნიშნული ინიშნება <b>ფილის მომავალი ზედაპირიდან</b>, არა გრუნტის არსებული დონიდან <span class="tag">კრიტიკული</span></li>
+    <li>ფილის მომავალი ზედაპირი = ბეტონის არსებული ზედაპირი პლუს 70–85 მმ</li>
+    <li>ამოღებული გრუნტი ნაწილდება ნაკვეთზე ან გაიტანება დამკვეთის მითითებით</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э3</span><h3>ცოკოლის მოპირკეთება</h3><span class="qty">~21 კვ.მ</span></div>
+  <ul>
+    <li>„ველური ქვის" ფაქტურის ფილა, ფერი <b>RAL 1015</b>-ის ტონში <span class="tag">პროექტით</span></li>
+    <li>საფუძვლის მტვრისგან გაწმენდა და გრუნტირება</li>
+    <li>მოპირკეთების ქვედა კიდე — ოტმოსტკის ბეტონის არსებულ დონეზე არანაკლებ <b>100 მმ</b> მაღლა <span class="tag">კრიტიკული</span></li>
+    <li>სახლის კუთხეები — ნაკერების გადაბმით ან საკუთხე ელემენტებით</li>
+    <li class="no">კუთხეში გამჭოლი ვერტიკალური ნაკერი დაუშვებელია</li>
+    <li>ნაკერების გამოყვანა, შემდეგ ჰიდროფობიზირებელი გაჟღენთვა ორ-სამ ფენად</li>
+    <li>სამუშაოები +5 °C-ზე დაბალ ტემპერატურაზე არ სრულდება</li>
+  </ul>
+  <div class="note">100 მმ ნიშნული განპირობებულია ტექნოლოგიით: ხსნარი პლუს ფილა კედელთან დონეს ასწევს 70–85 მმ-ით. ცოკოლის ხილული ნაწილი იქნება დაახლოებით <b>30 სმ</b> საწყისი 40-ის ნაცვლად.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э4</span><h3>ლითონის ზოლი ცოკოლის თავზე</h3><span class="qty">~53 გრძ.მ</span></div>
+  <ul>
+    <li>ლითონის ზოლი მთელ პერიმეტრზე, მონტაჟდება მოპირკეთების <b>შემდეგ</b>, როცა ცნობილია ქვის ფაქტობრივი სისქე</li>
+    <li>კედელზე შესვლა არანაკლებ 30 მმ, წვეთსაწვეთი კიდე სცილდება ქვის სიბრტყეს 20–30 მმ-ით</li>
+    <li>ზედა კიდე მაგრდება კედელზე და ჰერმეტიზდება; ფერი შეთანხმდება ფასადთან შეკვეთამდე</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э5</span><h3>სახურავის წყალარინება</h3><span class="qty">4–5 წერტილი</span></div>
+  <ul>
+    <li>წყალშემკრები ღარებისა და მილების მონტაჟი პროექტის მიხედვით</li>
+    <li>მილები იკიდება ცოკოლის მოპირკეთების <b>შემდეგ</b> <span class="tag w">თანმიმდევრობა</span></li>
+    <li>ღარების მოწყობამდე — დროებითი გამტანი თითოეული წერტილიდან, სახლიდან არანაკლებ 2 მ <span class="tag">კრიტიკული</span></li>
+  </ul>
+  <div class="note">თუ წვიმებამდე მოპირკეთება ვერ ესწრება, თანმიმდევრობა იცვლება: მილები იკიდება დაუყოვნებლივ. <b>წყალი უფრო საშიშია, ვიდრე კვანძის სიზუსტე.</b></div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э6</span><h3>ოტმოსტკის ბორდიური</h3><span class="qty">~52 გრძ.მ</span></div>
+  <ul>
+    <li>დაყენება გარე კიდეზე ბეტონის ბალიშზე გვერდითი საყრდენით, ~1,3 კუბ.მ ბეტონი</li>
+    <li>ბორდიურის ზედაპირი — ფილის მომავალი დონის სწორად ან <b>5–10 მმ-ით დაბლა</b> <span class="tag">კრიტიკული</span></li>
+    <li class="no">ბორდიური ფილის დონეზე მაღლა დაუშვებელია: მის გასწვრივ ჩაიკეტება წყალი</li>
+    <li>ბილიკის შეერთების ადგილას რჩება <b>1,2 მ სიგანის ღიობი</b> <span class="tag">კრიტიკული</span></li>
+    <li>ხაზი მოწმდება ლარით; ნაკერები ივსება ხსნარით</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э7</span><h3>ბილიკი · საფუძველი</h3><span class="qty">2,80 × 1,20 მ</span></div>
+  <ul>
+    <li>გაბარიტი შერჩეულია ფილის მოდულით: <b>7 რიგი 3 ფილით, ჭრა საერთოდ არ არის</b> <span class="tag w">მნიშვნელოვანი</span></li>
+    <li>ბორდიურებს შორის შიდა სინათლე დაცულია <b>1,22–1,23 მ</b>, 5 მმ ნაკერების გათვალისწინებით <span class="tag">კრიტიკული</span></li>
+    <li>ტრასა დიაგონალურია, სწორი ჩანართით 0,4–0,5 მ ოტმოსტკასთან — შეერთება სწორი კუთხით</li>
+    <li>გრუნტის ამოღება საფარის მომავალი დონიდან 25–30 სმ სიღრმეზე</li>
+    <li>ბორდიური ორივე მხარეს ბეტონის ბალიშზე, ~6 გრძ.მ</li>
+    <li>გეოტექსტილი ფსკერზე, ბორდიურზე შემოსვლით</li>
+    <li>ხრეში ფრაქცია 20–40, ფენებად 8–10 სმ, თითოეული ფენა იტკეპნება ცალკე</li>
+    <li>ხრეშის ზედაპირი — საფარის მომავალ დონეზე <b>9–10 სმ-ით დაბლა</b> <span class="tag">კრიტიკული</span></li>
+    <li>განივი დახრილობა 2% გაზონის მიმართულებით</li>
+    <li class="no">ოტსევი საფუძვლის ეტაპზე არ იყრება</li>
+    <li>სამუშაოს დაწყებამდე მოწმდება ღრიჭო ჭიშკრის ფრთის ქვეშ</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э8</span><h3>საფუძვლის დეფექტების შეკეთება</h3><span class="qty">ფაქტის მიხედვით</span></div>
+  <ul>
+    <li>სრულდება მხოლოდ Э1-ზე დაფიქსირებულ ან ზამთრის შემდეგ გამოვლენილ დეფექტებზე</li>
+    <li>გამჭოლი ბზარები იხსნება და ივსება სარემონტო შემადგენლობით</li>
+    <li>მტვრიანი და აქერცლილი ფენა იხსნება მექანიკურად</li>
+    <li>ანაზღაურდება ცალკე პოზიციით</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э9</span><h3>ღარები წყალსაწრეტი მილების ქვეშ</h3><span class="qty">4–5 ცალი</span></div>
+  <ul>
+    <li>თითოეულ ჩამონადენ წერტილში — წყალმიმღები ან ბეტონის ღარი გამტანით</li>
+    <li>ნიშნულები ეთანხმება ფილის მზა დონეს</li>
+    <li>სრულდება ფილის დაგებამდე <span class="tag">თანმიმდევრობა</span></li>
+    <li class="no">მზა საფარის შტროებით დაზიანება დაუშვებელია</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э10</span><h3>ოტმოსტკის საფარი</h3><span class="qty">37,22 კვ.მ</span></div>
+  <ul>
+    <li>დაწყება არაუადრეს <b>18.09.2026</b> — 28 დღე-ღამე ჩამოსხმის თარიღიდან <span class="tag">კრიტიკული</span></li>
+    <li>ნარჩენი ტენიანობის შემოწმება პოლიეთილენის ტესტით: აფსკი 50×50 სმ ერთ დღე-ღამეს</li>
+    <li>საფუძვლის გაწმენდა, ცემენტის რძისა და მტვრის მოცილება, დატენიანება</li>
+    <li>ხსნარის დაგებამდე უშუალოდ — ცემენტის რძის ადჰეზიური ფენა</li>
+    <li>დაგება <b>ნახევრადმშრალ ცემენტ-ქვიშოვან ხსნარზე</b> 1:3 (ცემენტი : ოტსევი), მარკა არანაკლებ М150</li>
+    <li>დახრილობა ფორმირდება <b>ხსნარის ფენით</b>: 30 მმ გარე კიდესთან, 44 მმ-მდე კედელთან, 1,5–2% <span class="tag">კრიტიკული</span></li>
+    <li class="no">დახრილობის ფორმირება ფილის წებოთი დაუშვებელია</li>
+    <li>ფილა ჯდება რეზინის ჩაქუჩით, კონტროლი 2 მ სახაზავით</li>
+    <li>განლაგება: მთელი ფილების უწყვეტი რიგი გარე კიდეზე, დანამატი — კედელთან</li>
+    <li>ნაკერები 5–8 მმ, ივსება მშრალი ნარევით 1:3 ორ მიღებად, წყლით გაჟღენთვით</li>
+    <li>დეფორმაციული ნაკერები სახლის თითოეულ კუთხეზე და ყოველ 2–2,5 მ-ში</li>
+    <li>კედელთან ნაკერი 10 მმ: შემავსებელი ლარი პლუს ელასტიური ჰერმეტიკი, ჰერმეტულად</li>
+    <li>წყალგამტანები: ბორდიურთან ნაკერში ყოველ 2 გრძ.მ-ში ღრიჭოები 10 მმ, ხრეშით ფრაქცია 2–5 <span class="tag">კრიტიკული</span></li>
+    <li class="no">ბორდიურთან ნაკერის უწყვეტი ჰერმეტიზაცია დაუშვებელია</li>
+    <li>ფარდულის მოედანთან შეერთების კიდე იჭრება სწორად და იცავს პროფილით</li>
+    <li>ფეხით დატვირთვა არაუადრეს 3 დღე-ღამისა; სამუშაოები +5…+30 °C</li>
+  </ul>
+  <div class="note">ნახევრადმშრალი ხსნარი გამოჰყავს დახრილობას და მუშაობს საგებ ფენად. ის ასევე <b>ხსნის საფარის კავშირს საფუძველთან</b>: ბეტონის შეკუმშვის ბზარი ფილაზე არ გადადის. დამატებით — შეკეთებადობა.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э11</span><h3>ბილიკი · საფარი</h3><span class="qty">3,4 კვ.მ</span></div>
+  <ul>
+    <li>ოტსევი 5 სმ ფენად დატკეპნილ ხრეშზე, გასწორება განივი დახრილობით 2%</li>
+    <li>რიგები პერპენდიკულარულია ბილიკის ღერძის: 7 რიგი 3 ფილით, ჭრა არ არის</li>
+    <li>ოტმოსტკასთან შეერთება <b>5–10 მმ-ით დაბლა</b>, დეფორმაციული ნაკერით</li>
+    <li>საფარმა არ უნდა გადაფაროს ბორდიურის წყალგამტანები</li>
+    <li>ნაკერები ივსება მშრალი ნარევით წყლით გაჟღენთვით</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э12</span><h3>საფარების ჰიდროფობიზაცია</h3><span class="qty">~41 კვ.მ</span></div>
+  <ul>
+    <li>ოტმოსტკისა და ბილიკის გაჟღენთვა ორ ფენად ნაკერების შეკვრის შემდეგ</li>
+    <li>დატანა მშრალ ზედაპირზე, ტემპერატურაზე არანაკლებ <b>+10 °C</b>, ნალექების არარსებობისას</li>
+    <li>დასაშვებია გაზაფხულზე გადატანა: საფარი გაჟღენთვის გარეშე ზამთარს გაუძლებს</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<div class="rule" id="s05"><span>05</span><h2>მიღება-ჩაბარების სია</h2></div>
+
+
+<div class="check">
+  <label><input type="checkbox"><span>Э1 · ყალიბი მოხსნილია კიდის ჩამონატეხების გარეშე, საფუძვლის მდგომარეობა დაფიქსირებულია ფოტოთი თარიღით</span></label>
+  <label><input type="checkbox"><span>ცოკოლის მოპირკეთების ქვედა კიდე ბეტონის არსებულ დონეზე არანაკლებ 100 მმ მაღლაა</span></label>
+  <label><input type="checkbox"><span>მოპირკეთების ფერი შედარებულია RAL 1015-სა და შეთანხმებულ ნიმუშს</span></label>
+  <label><input type="checkbox"><span>ცოკოლის კუთხეებში გამჭოლი ვერტიკალური ნაკერები არ არის, რიგები ჰორიზონტალურია</span></label>
+  <label><input type="checkbox"><span>ცოკოლის ნაკერები გამოყვანილია, ჰიდროფობიზატორი დატანილია ორ-სამ ფენად</span></label>
+  <label><input type="checkbox"><span>ლითონის ზოლი დამონტაჟებულია მთელ პერიმეტრზე, წვეთსაწვეთი კიდე სცილდება ქვის სიბრტყეს</span></label>
+  <label><input type="checkbox"><span>წყალსაწრეტი მილები დაკიდებულია, თითოეული წერტილიდან არის გამტანი ან ღარი</span></label>
+  <label><input type="checkbox"><span>ბორდიურის ზედაპირი ფილის მომავალ დონეზე მაღლა არ არის; ხაზი სწორია, ჩაჯდომა არ არის</span></label>
+  <label><input type="checkbox"><span>ბორდიურში დატოვებულია 1,2 მ ღიობი; ბილიკის შიდა სინათლე 1,22–1,23 მ</span></label>
+  <label><input type="checkbox"><span>ბილიკის ფსკერი: გეოტექსტილი ბორდიურზე შემოსვლით, ხრეში დატკეპნილია ფენებად</span></label>
+  <label><input type="checkbox"><span>ხრეშის ზედაპირი საფარის მომავალ დონეზე 9–10 სმ-ით დაბლაა, განივი დახრილობა 2% იკითხება</span></label>
+  <label><input type="checkbox"><span>ღრიჭო ჭიშკრის ფრთის ქვეშ შემოწმებულია</span></label>
+  <label><input type="checkbox"><span>ოტმოსტკის დახრილობა დაცულია: 2 მ სახაზავი და დონე არანაკლებ 8 წერტილში</span></label>
+  <label><input type="checkbox"><span>შლანგით გამორეცხვა: წყალი მიდის სახლიდან, გუბეები არ რჩება</span></label>
+  <label><input type="checkbox"><span>მოკაკუნება შერჩევით 10% ფილაზე — სიცარიელეები არ არის, ფილა არ ირხევა</span></label>
+  <label><input type="checkbox"><span>ღრიჭო 2 მ სახაზავის ქვეშ არაუმეტეს 3 მმ; სხვაობა მეზობელ ფილებს შორის არაუმეტეს 1 მმ</span></label>
+  <label><input type="checkbox"><span>ნაკერები თანაბარია, შევსებულია სრულ სიღრმეზე</span></label>
+  <label><input type="checkbox"><span>დეფორმაციული ნაკერები თითოეულ კუთხეზე და ყოველ 2–2,5 მ-ში</span></label>
+  <label><input type="checkbox"><span>კედელთან ნაკერი უწყვეტია, შევსებულია ჰერმეტიკით ლარზე, არა ხსნარით</span></label>
+  <label><input type="checkbox"><span>წყალგამტანები ყოველ 2 გრძ.მ-ში, შევსებულია ხრეშით, არ არის ჩახერგილი</span></label>
+  <label><input type="checkbox"><span>ბილიკი უერთდება ოტმოსტკას 5–10 მმ-ით დაბლა, დეფორმაციული ნაკერით; ჭრა არ არის</span></label>
+  <label><input type="checkbox"><span>ჭიშკარი თავისუფლად იღება</span></label>
+  <label><input type="checkbox"><span>ჰიდროფობიზატორი დატანილია ან გაზაფხულზე გადატანა შეთანხმებულია წერილობით</span></label>
+  <label><input type="checkbox"><span>წარმოდგენილია დოკუმენტი ფილაზე: ვიბროპრესირებული, ყინვაგამძლეობა, წარმოების თარიღი</span></label>
+  <label><input type="checkbox"><span>მასალები შეესაბამება ნიმუშებს; წარმოდგენილია ჩეკები</span></label>
+  <label><input type="checkbox"><span>ობიექტი დალაგებულია, ნარჩენები გატანილია, მასალის ნაშთი გადაცემულია დამკვეთს</span></label>
+</div>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<div class="rule" id="s06"><span>06</span><h2>შეთანხმებულია</h2></div>
+
+
+<dl class="sign">
+  <div><dt>დამკვეთი · ხელმოწერა, თარიღი</dt></div>
+  <div><dt>შემსრულებელი · სახელი, გვარი, ხელმოწერა, თარიღი, არჩეული ვარიანტი</dt></div>
+</dl>
+
+<p class="up"><a href="#top">↑ ზემოთ</a></p>
+
+<footer>ტექნიკური დავალება შედგენილია 24.08.2026 · ვარიანტი A ორი ფაზა · ვარიანტი B ერთი სეზონი · თბილისი</footer>
+
+</div>
+</body>
+</html>

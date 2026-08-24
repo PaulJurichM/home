@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ТЗ · Цоколь, отмостка, дорожка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Noto+Sans+Georgian:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16191C;--slate:#4A5560;--mute:#79848D;--paper:#E7EAEA;--card:#FCFDFD;--line:#C6CDCF;--wet:#1F5460}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,sans-serif;font-size:15px;line-height:1.55;padding:28px 16px 60px;display:flex;align-items:center;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;width:100%}
+header{border:1.5px solid var(--ink);background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),var(--card);padding:24px 22px 0;margin-bottom:22px}
+h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,6vw,34px);line-height:1.08;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--wet);display:block}
+.sub{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--mute);margin-top:10px;padding-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-top:1.5px solid var(--ink);margin:0 -22px}
+.fact{padding:11px 22px 13px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact dt{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fact dd{font-family:"Oswald",sans-serif;font-size:18px;font-weight:500;margin-top:2px;color:var(--wet)}
+.fact dd small{font-size:11px;color:var(--slate);font-weight:400}
+a.doc{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wet);padding:17px 20px;margin-bottom:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.doc:hover{border-left-color:var(--ink);transform:translateX(2px)}
+a.doc b{font-family:"Oswald",sans-serif;font-weight:500;font-size:21px;text-transform:uppercase;letter-spacing:.02em}
+a.doc .ka{font-family:"Noto Sans Georgian",sans-serif;font-weight:600;font-size:19px;text-transform:none}
+a.doc span{flex:1;font-size:13.5px;color:var(--mute)}
+a.doc::after{content:"→";font-family:"IBM Plex Mono",monospace;color:var(--wet);font-size:17px}
+.note{margin-top:18px;padding:12px 14px;background:rgba(74,85,96,.07);font-size:13px;color:var(--slate);border-left:2px solid var(--mute)}
+footer{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;border-top:1px solid var(--line);padding-top:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Цоколь, отмостка, дорожка<em>техническое задание</em></h1>
+    <p class="sub">Индивидуальный жилой дом · Тбилиси</p>
+    <dl class="facts">
+      <div class="fact"><dt>Отмостка</dt><dd>37,22 <small>м²</small></dd></div>
+      <div class="fact"><dt>Цоколь</dt><dd>~21 <small>м²</small></dd></div>
+      <div class="fact"><dt>Дорожка</dt><dd>3,4 <small>м²</small></dd></div>
+    </dl>
+  </header>
+
+  <a class="doc" href="ru.html"><b>Рус</b><span>Русская версия</span></a>
+  <a class="doc" href="ka.html"><b class="ka">ქართული</b><span>ქართული ვერსია</span></a>
+
+  <p class="note">Документ содержит два варианта графика: <b>А</b> — две фазы (осень 2026 и весна 2027), <b>Б</b> — один сезон до морозов 2026 года. Состав работ и требования в обоих вариантах одинаковы.</p>
+
+  <footer>Редакция 24.08.2026</footer>
+</div>
+</body>
+</html>

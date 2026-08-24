@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЗ · Цоколь, отмостка, дорожка · исполнителю</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16191C;--slate:#4A5560;--mute:#79848D;--paper:#E7EAEA;--card:#FCFDFD;--line:#C6CDCF;--wet:#1F5460;--alert:#8C2F1F;--ok:#3D6B4A;--warm:#7A5320}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.55;padding:20px 14px 64px}
+.wrap{max-width:920px;margin:0 auto}
+.stamp{border:1.5px solid var(--ink);background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(31,84,96,.07) 19px 20px),var(--card);padding:22px 20px 0;margin-bottom:30px}
+.copy-mark{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--alert);color:var(--alert);padding:4px 10px;margin-bottom:14px}
+.copy-mark.exec{border-color:var(--wet);color:var(--wet)}
+.stamp h1{font-family:"Oswald",Impact,sans-serif;font-weight:600;font-size:clamp(25px,5.6vw,40px);line-height:1.05;text-transform:uppercase}
+.stamp h1 em{font-style:normal;color:var(--wet);display:block}
+.sub{font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--mute);margin-top:10px;padding-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1.5px solid var(--ink);margin:0 -20px}
+.fact{padding:12px 20px 14px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.fact dt{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fact dd{font-family:"Oswald",sans-serif;font-size:19px;font-weight:500;margin-top:3px;color:var(--wet)}
+.fact dd small{font-size:12px;color:var(--slate);font-weight:400}
+.rule{display:flex;align-items:baseline;gap:14px;margin:34px 0 14px}
+.rule h2{font-family:"Oswald",sans-serif;font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.17em;white-space:nowrap}
+.rule span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);font-weight:600}
+.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+.var-bar{border:1.5px solid var(--wet);background:var(--card);padding:16px 18px;margin:32px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.var-bar.b{border-color:var(--warm)}
+.var-bar b{font-family:"Oswald",sans-serif;font-weight:600;font-size:23px;text-transform:uppercase;color:var(--wet)}
+.var-bar.b b{color:var(--warm)}
+.var-bar span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.var-bar p{flex-basis:100%;font-size:14px;color:var(--slate);margin-top:4px}
+.pos{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wet);padding:15px 18px 17px;margin-bottom:11px}
+.pos.stage{border-left-color:var(--slate)}
+.pos.money{border-left-color:var(--alert)}
+.pos-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--mute)}
+.pos-head h3{font-family:"Oswald",sans-serif;font-weight:500;font-size:20px;text-transform:uppercase;flex:1;min-width:170px}
+.qty{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--wet);background:rgba(31,84,96,.09);padding:3px 9px;white-space:nowrap}
+.pos ul{list-style:none}
+.pos li{position:relative;padding-left:19px;margin-bottom:6px;font-size:14.5px}
+.pos li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border:1.5px solid var(--slate)}
+.pos li.no::before{border-color:var(--alert);background:linear-gradient(45deg,transparent 43%,var(--alert) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--alert) 43% 57%,transparent 57%)}
+.pos li.no{color:var(--alert)}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--alert);color:var(--alert);padding:1px 5px;margin-left:6px;white-space:nowrap;vertical-align:1.5px}
+.tag.w{border-color:var(--wet);color:var(--wet)}
+.note{margin-top:11px;padding:10px 12px;background:rgba(74,85,96,.07);font-size:13.5px;color:var(--slate);border-left:2px solid var(--mute)}
+.note b{color:var(--ink);font-weight:600}
+table.gr{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px;margin-bottom:12px}
+table.gr th,table.gr td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.gr th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500}
+table.gr td.k{font-family:"IBM Plex Mono",monospace;white-space:nowrap;font-weight:600;color:var(--wet)}
+table.gr td.n{font-family:"IBM Plex Mono",monospace;white-space:nowrap;text-align:right}
+table.gr tr.sum td{font-weight:600;background:rgba(31,84,96,.07);border-bottom:none}
+table.gr tr.sum td.n{color:var(--wet)}
+table.gr caption{font-family:"Oswald",sans-serif;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;text-align:left;padding:0 0 7px;color:var(--slate)}
+.check{background:var(--card);border:1px solid var(--line);padding:5px 18px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.check label:last-child{border-bottom:none}
+.check input{appearance:none;flex:none;width:17px;height:17px;margin-top:2px;border:1.5px solid var(--slate);background:transparent;cursor:pointer;transition:background .12s,border-color .12s}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+.check input:focus-visible{outline:2px solid var(--wet);outline-offset:2px}
+.total{border:1.5px solid var(--ink);background:var(--card);padding:17px 20px;margin-top:12px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
+.total div{flex:1;min-width:145px}
+.total dt{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.total dd{font-family:"Oswald",sans-serif;font-size:25px;font-weight:500;color:var(--wet);margin-top:2px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--card);border:1px solid var(--line);padding:20px 18px;margin-top:12px}
+.sign div{border-top:1px solid var(--ink);padding-top:8px;margin-top:36px}
+.sign dt{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+footer{margin-top:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:560px){.sign{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;padding:0;font-size:10.5pt}.pos,.check,.stamp,.total,.sign,table.gr,.var-bar{break-inside:avoid;background:#fff}.stamp{background-image:none}}
+
+nav.toc{background:var(--card);border:1.5px solid var(--ink);padding:18px 20px;margin-bottom:28px}
+nav.toc h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:12px}
+nav.toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px}
+nav.toc li{counter-increment:t;border-bottom:1px dotted var(--line)}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.toc a::before{content:counter(t,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute);font-weight:600}
+nav.toc a:hover{color:var(--wet)}
+nav.toc a:hover::before{color:var(--wet)}
+p.up{margin:14px 0 0;text-align:right}
+p.up a{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+p.up a:hover{color:var(--wet);border-color:var(--wet)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav.toc,p.up{display:none}}
+
+p.lang{margin:-6px 0 12px;font-size:13px;letter-spacing:.04em}
+p.lang a{color:var(--wet);text-decoration:none;border-bottom:1px solid var(--line)}
+p.lang a:hover{border-color:var(--wet)}
+p.lang b{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<header class="stamp">
+  <span class="copy-mark exec">Экземпляр исполнителя</span>
+  <p class="lang"><b>Рус</b> · <a href="ka.html">ქართ</a></p>
+  <h1>Цоколь, отмостка, дорожка<em>техническое задание</em></h1>
+  <p class="sub">Индивидуальный жилой дом · Тбилиси</p>
+  <dl class="facts">
+    <div class="fact"><dt>Отмостка</dt><dd>37,22 <small>м²</small></dd></div>
+    <div class="fact"><dt>Цоколь</dt><dd>~21 <small>м²</small></dd></div>
+    <div class="fact"><dt>Бордюр</dt><dd>~58 <small>пог. м</small></dd></div>
+    <div class="fact"><dt>Дорожка</dt><dd>2,80 × 1,20 <small>м</small></dd></div>
+    <div class="fact"><dt>Бетон залит</dt><dd>21.08 <small>2026</small></dd></div>
+  </dl>
+</header>
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s01">Существующее положение</a></li>
+    <li><a href="#s02">Требования к материалам</a></li>
+    <li><a href="#s03">Общие требования к работам</a></li>
+    <li><a href="#s04">Детальное описание работ</a></li>
+    <li><a href="#s05">Чек-лист приёмки</a></li>
+    <li><a href="#s06">Согласовано</a></li>
+  </ol>
+</nav>
+
+<section class="pos">
+  <div class="pos-head"><h3>Два варианта графика</h3></div>
+  <ul>
+    <li>Состав работ, технология и требования к материалам <b>одинаковы в обоих вариантах</b> — различается только распределение этапов по времени</li>
+    <li><b>Вариант А:</b> две фазы. Осень 2026 — защита конструкции на зиму, весна 2027 — покрытия</li>
+    <li><b>Вариант Б:</b> один сезон. Всё до морозов 2026 года, с жёсткой точкой невозврата</li>
+    <li>Исполнитель считает смету по обоим и предлагает тот, в который укладывается по срокам и бюджету</li>
+  </ul>
+</section>
+
+<div class="rule" id="s01"><span>01</span><h2>Существующее положение</h2></div>
+
+
+<section class="pos">
+  <div class="pos-head"><h3>Состояние объекта</h3></div>
+  <ul>
+    <li>Отмостка залита монолитным бетоном класса <b>S25</b> 21 августа 2026 года</li>
+    <li>Влажностный уход за бетоном в первые сутки не производился <span class="tag">учесть</span></li>
+    <li>Боковая опалубка на момент составления ТЗ не снята; распалубка планируется 28–29 августа</li>
+    <li>Площадь 37,223 м², габарит по внешнему краю 9,10 × 17,54 м, ширина полосы переменная: 0,706 / 0,700 / 0,800 м</li>
+    <li>Контур с большим числом внешних и внутренних углов, осевая линия ~50 пог. м</li>
+    <li><b>Уклона нет</b> — бетон залит горизонтально по опалубке <span class="tag">учесть</span></li>
+    <li>Цоколь: ±0.000 = 377,28; отметка земли −0,400 = 376,880. Высота 0,40 м, периметр 52–54 пог. м</li>
+    <li>Габарит дома по осям 7,50 × 16,84 м, продухов в цоколе нет</li>
+    <li>Бетонная площадка под навесом 19 м² <b>в состав работ не входит</b>; стык остаётся ступенькой</li>
+    <li>Водосточные желоба и трубы по проекту (4–5 точек сброса) не смонтированы</li>
+    <li>Дорожка от отмостки до калитки: 2,80 × 1,20 м, площадь 3,4 м²</li>
+    <li>Продольного уклона по трассе дорожки нет: отметки 376,87 у дома и 376,85 у дороги</li>
+    <li>Положение калитки и забора соответствует фактически построенному</li>
+    <li>На участке водопровод и шланг 50 м; постоянная уличная точка водоразбора монтируется в начале сентября</li>
+  </ul>
+  <div class="note">Бетон залит предыдущим подрядчиком, влажностный уход не выполнялся. Настоящий исполнитель <b>не несёт ответственности за дефекты основания</b>, выявленные при распалубке. Состояние фиксируется совместно (этап Э1), ремонт выявленных дефектов оплачивается отдельной позицией.</div>
+</section>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<div class="rule" id="s02"><span>02</span><h2>Требования к материалам</h2></div>
+
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М1</span><h3>Плитка</h3><span class="qty">49 м²</span></div>
+  <ul>
+    <li>Бетонная тротуарная плитка местного производства, формат 40×40 см, толщина 40–50 мм</li>
+    <li><b>Только вибропрессованная.</b> Вибролитая не допускается <span class="tag">критично</span></li>
+    <li>Водопоглощение ≤ 6%, морозостойкость не ниже F150 (100 циклов)</li>
+    <li>Поверхность шероховатая, нешлифованная и неполированная</li>
+    <li>Отмостка 45 м² (37,2 плюс 20% на подрезку), дорожка 4 м² (3,4 плюс 10%: подрезки нет, запас на бой)</li>
+    <li>Вся партия одной датой производства: один тон, один калибр. Возраст на момент укладки не менее 28 суток</li>
+  </ul>
+  <div class="note">Вибролитая плитка глаже и дешевле, но морозостойкость ниже и она скользит под дождём. На вид разница неочевидна — <b>вопрос производителю задаётся прямо</b>, ответ фиксируется письменно.</div>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М2</span><h3>Камень цоколя</h3><span class="qty">24 м²</span></div>
+  <ul>
+    <li>Плитка фактуры «дикий камень», цвет в тон <b>RAL 1015</b> — светлая слоновая кость <span class="tag">по проекту</span></li>
+    <li>Подходят светлый грузинский туф и песчаник-плитняк кремово-бежевых тонов</li>
+    <li class="no">Тёмно-серый базальт не подходит по цвету</li>
+    <li>Морозостойкость для наружного применения обязательна</li>
+    <li>Наличие угловых элементов или пригодность к перевязке углов</li>
+    <li>Образец согласуется <b>до</b> закупки и сверяется с веером RAL; партия сверяется с образцом при приёмке</li>
+  </ul>
+  <div class="note">Светлый цоколь у самой земли — маркая зона: брызги от дождя оставляют грязный поясок. <b>Гидрофобизация здесь обязательна</b>, а отметка низа 100 мм работает и на чистоту.</div>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М3</span><h3>Бордюр и основание</h3><span class="qty">61 пог. м</span></div>
+  <ul>
+    <li>Бордюр бетонный вибропрессованный местного производства (Legi, Blokebi, Citadeli), высота 200 мм, толщина от 60 мм</li>
+    <li>Отмостка 55 пог. м, дорожка 6 пог. м — одной партией, одной доставкой</li>
+    <li>Бетон подушек: отмостка ~1,3 м³, дорожка ~0,15 м³</li>
+    <li>Геотекстиль плотностью от 150 г/м², ~4 м²</li>
+    <li>Щебень фракции 20–40, ~0,6 м³</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М4</span><h3>Раствор и клей</h3><span class="qty">по этапам</span></div>
+  <ul>
+    <li>Клей для цоколя: класс <b>C2</b> по EN 12004, маркировка «морозостойкий» / <span lang="ka">ყინვაგამძლე</span>, наружное применение <span class="tag">критично</span></li>
+    <li>Расход клея по цоколю 8–10 кг/м²; приемлемы местные и турецкие составы</li>
+    <li>Постель: цемент М400/М500 и отсев, состав 1:3, замес на месте. Отмостка ~1,4 м³, дорожка ~0,2 м³ отсева</li>
+    <li>Заполнение швов: та же сухая смесь 1:3</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М5</span><h3>Отлив</h3><span class="qty">58 пог. м</span></div>
+  <ul>
+    <li>Металлическая планка, оцинковка с полимерным покрытием, ширина полки 100–150 мм. Допустимо гнутьё на заказ</li>
+    <li>Длина 58 пог. м — периметр 53 м плюс 10% на нахлёсты и углы</li>
+    <li>Углы — заводские элементы либо аккуратная запиловка на месте</li>
+    <li>Крепёж и герметик под верхнюю кромку входят в позицию</li>
+    <li class="no">Заводка камня под штукатурку вместо отлива не применяется: фасад уже оштукатурен и окрашен</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><span class="num">М6</span><h3>Герметик и пропитка</h3><span class="qty">комплект</span></div>
+  <ul>
+    <li>Герметик <b>полиуретановый</b> либо силиконовый нейтрального отверждения, наружного применения</li>
+    <li class="no">Акриловый герметик не допускается — не тянется, рвётся в первую зиму</li>
+    <li>Вариант А: ~48 пог. м на временный шов осенью плюс ~55 пог. м весной. Вариант Б: ~55 пог. м однократно</li>
+    <li>Уплотнительный шнур: диаметр на 25% больше ширины шва</li>
+    <li>Щебень фракции 2–5 для водовыпусков, ~20 кг</li>
+    <li>Гидрофобизирующая пропитка: цоколь и покрытия, ~15 л суммарно, в два слоя</li>
+    <li>Грунт адгезионный для цоколя, наружного применения</li>
+    <li>Герметик и гидрофобизатор — импортные, замена местными аналогами не рассматривается</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<div class="rule" id="s03"><span>03</span><h2>Общие требования к работам</h2></div>
+<section class="pos">
+  <div class="pos-head"><h3>Общие правила производства работ</h3></div>
+  <ul>
+    <li>Все высотные отметки назначаются <b>от будущего верха плитки</b>, а не от текущего уровня бетона или грунта <span class="tag">критично</span></li>
+    <li>Будущий верх плитки = текущий верх бетона плюс 70–85 мм</li>
+    <li>Обязательная последовательность: облицовка цоколя → отлив → навеска водосточных труб</li>
+    <li>Обязательная последовательность: бордюр и лотки → и только затем укладка плитки</li>
+    <li>Температурный режим: клеевые работы от +5 °C, укладка на растворе +5…+30 °C, гидрофобизация от +10 °C</li>
+    <li class="no">Работы под прямым солнцем в жару не производятся</li>
+    <li>Материалы закупаются по образцам, согласованным до закупки; партия сверяется с образцом при приёмке</li>
+    <li>Грязная вода от промывки отводится за пределы зоны работ, не в канализацию</li>
+    <li>Стены, окна и двери защищаются от брызг раствора; уборка ежедневная</li>
+    <li>Оплата производится против подписанного чек-листа приёмки</li>
+  </ul>
+</section>
+
+<div class="var-bar">
+  <b>Вариант А</b><span>две фазы · осень 2026 + весна 2027</span>
+  <p>Бетон проходит зимовку до укладки покрытия, щебёночное основание дорожки успевает осесть естественным образом. Дефекты основания выявляются на голом бетоне, а не под плиткой.</p>
+</div>
+
+<table class="gr">
+  <thead><tr><th>Срок</th><th>Этапы</th><th>Примечание</th></tr></thead>
+  <tbody>
+    <tr><td class="k">28–29.08</td><td>Э1</td><td>Распалубка, совместная приёмка, фотофиксация</td></tr>
+    <tr><td class="k">сентябрь</td><td>Э2, Э3, Э4</td><td>Траншея, цоколь, отлив. Клеевые работы при +5 и выше</td></tr>
+    <tr><td class="k">сентябрь–октябрь</td><td>Э5, Э6, Э7</td><td>Водосточка с временным отводом, бордюр, основание дорожки</td></tr>
+    <tr><td class="k">до холодов</td><td>Э7-доп</td><td>Временная герметизация шва стена/отмостка, ~48 пог. м</td></tr>
+    <tr><td class="k">апрель–май 2027</td><td>Э8, Э9, Э10, Э11, Э12</td><td>Осмотр после зимовки, лотки, покрытия, пропитка</td></tr>
+  </tbody>
+</table>
+
+<div class="note">Шов между стеной и отмосткой на зиму заполняется герметиком как временная защита и весной переделывается на новом уровне. Зимовать с открытым стыком отмостка не должна.</div>
+
+<div class="var-bar b">
+  <b>Вариант Б</b><span>один сезон · до морозов 2026</span>
+  <p>Возможен благодаря выбранной технологии: раствор развязывает покрытие с основанием, поэтому продолжающаяся усадка бетона не разрушает плитку. С клеевой посадкой этот вариант был бы недопустим.</p>
+</div>
+
+<table class="gr">
+  <thead><tr><th>Срок</th><th>Этапы</th><th>Примечание</th></tr></thead>
+  <tbody>
+    <tr><td class="k">28–29.08</td><td>Э1</td><td>Распалубка, совместная приёмка, фотофиксация</td></tr>
+    <tr><td class="k">сентябрь</td><td>Э2, Э3, Э4, Э5</td><td>Траншея, цоколь, отлив, водосточка</td></tr>
+    <tr><td class="k">до 05.10</td><td>Э6, Э7, Э8, Э9</td><td>Бордюр, основание дорожки, ремонт дефектов, лотки</td></tr>
+    <tr><td class="k">не ранее 18.09</td><td>Э10</td><td>28 суток с даты заливки — раньше нельзя</td></tr>
+    <tr><td class="k">старт до 20.10</td><td>Э10, Э11</td><td>Точка невозврата: не начали к этой дате — переход на вариант А</td></tr>
+    <tr><td class="k">до 30.10</td><td>Э10, Э11</td><td>Завершение укладки. Раствору нужно 3–4 недели устойчивого плюса</td></tr>
+    <tr><td class="k">по погоде</td><td>Э12</td><td>При +10 и суше. Иначе переносится на весну</td></tr>
+  </tbody>
+</table>
+
+<section class="pos stage">
+  <div class="pos-head"><h3>Условия варианта Б</h3></div>
+  <ul>
+    <li><b>Точка невозврата 20 октября.</b> Если укладка отмостки не начата к этой дате — работы переносятся на апрель по варианту А <span class="tag">критично</span></li>
+    <li class="no">Аргумент «успеем за три дня» в ноябре не принимается: свежий раствор разрывает первым же ночным заморозком</li>
+    <li>Временная герметизация шва у стены не выполняется — шов сразу делается финальным</li>
+    <li>Осмотр после зимовки не требуется; ремонт дефектов Э8 выполняется по результатам Э1</li>
+    <li>Гидрофобизация может быть перенесена на весну без нарушения обязательств</li>
+  </ul>
+</section>
+
+
+
+<section class="pos">
+  <div class="pos-head"><h3>Заказчик предоставляет</h3></div>
+  <ul>
+    <li>Доступ на объект, точку водоснабжения и шланг 50 м, электропитание</li>
+    <li>Согласование образцов камня, плитки и цвета отлива до закупки</li>
+    <li>Оплата материалов по чекам либо по согласованному счёту поставщика</li>
+  </ul>
+</section>
+
+<section class="pos">
+  <div class="pos-head"><h3>Исполнитель обеспечивает</h3></div>
+  <ul>
+    <li>Инструмент, включая трамбовку и оборудование для реза бетонной плитки</li>
+    <li>Защиту стен, окон и дверей от брызг раствора</li>
+    <li>Ежедневную уборку и вывоз строительного мусора</li>
+    <li>Отвод грязной воды за пределы зоны работ, не в канализацию</li>
+    <li>Чеки на все приобретённые материалы</li>
+    <li>Ответственность за собственные работы; дефекты основания, зафиксированные на этапе Э1, к его зоне не относятся</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<div class="rule" id="s04"><span>04</span><h2>Детальное описание работ</h2></div>
+
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э1</span><h3>Распалубка и совместная приёмка основания</h3><span class="qty">28–29.08.2026</span></div>
+  <ul>
+    <li>Перед снятием доску пролить водой снаружи, выдержать 30 минут</li>
+    <li>Отрывать вбок, параллельно торцу, посекционно <span class="tag">критично</span></li>
+    <li class="no">Отрыв рычагом с упором в кромку бетона не допускается — скол торца, к которому встанет бордюр</li>
+    <li>После распалубки продолжить увлажнение торца ещё 3 суток</li>
+    <li>Совместный осмотр и фотофиксация с датой: усадочные трещины, раковины, пылящий слой, отклонения геометрии</li>
+    <li>Зафиксированное состояние является исходным условием и не относится к работам исполнителя</li>
+  </ul>
+  <div class="note">Сетка волосяных трещин и слабый пылящий слой для выбранной технологии безразличны: они перекрываются слоем раствора 30–44 мм. Внимания требуют <b>сквозные поперечные трещины, видимые как отдельная линия</b> — они расшиваются и заполняются ремонтным составом до укладки.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э2</span><h3>Траншея под бордюр отмостки</h3><span class="qty">~52 пог. м</span></div>
+  <ul>
+    <li>Траншея вплотную к наружному торцу отмостки: ширина ~25 см, глубина 15–20 см</li>
+    <li>Отметка низа назначается <b>от будущего верха плитки</b>, а не от текущего уровня грунта <span class="tag">критично</span></li>
+    <li>Будущий верх плитки = текущий верх бетона плюс 70–85 мм (раствор 30–44 мм плюс плитка 40 мм)</li>
+    <li>Вынутый грунт разравнивается по участку либо вывозится по указанию заказчика</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э3</span><h3>Облицовка цоколя</h3><span class="qty">~21 м²</span></div>
+  <ul>
+    <li>Плитка фактуры «дикий камень», цвет в тон <b>RAL 1015</b> по согласованной корректировке проекта <span class="tag">по проекту</span></li>
+    <li>Обеспыливание и грунтование основания</li>
+    <li>Нижняя кромка облицовки — не ниже <b>100 мм</b> над текущим уровнем бетона отмостки <span class="tag">критично</span></li>
+    <li>Углы дома — с перевязкой или угловыми элементами</li>
+    <li class="no">Сквозной вертикальный шов в углу не допускается</li>
+    <li>Расшивка швов, затем гидрофобизирующая пропитка в два-три слоя</li>
+    <li>Работы при температуре не ниже +5 °C</li>
+  </ul>
+  <div class="note">Отметка 100 мм продиктована технологией: раствор плюс плитка поднимут уровень у стены на 70–85 мм, облицовка начинается ещё на 20 мм выше. Видимая часть цоколя составит около <b>30 см</b> вместо исходных 40 — проверьте, как выбранная фактура ложится в такую высоту.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э4</span><h3>Отлив по верху цоколя</h3><span class="qty">~53 пог. м</span></div>
+  <ul>
+    <li>Металлическая планка по всему периметру, монтируется <b>после</b> облицовки, когда известна фактическая толщина камня</li>
+    <li>Заход на стену не менее 30 мм, капельник выступает за плоскость камня на 20–30 мм</li>
+    <li>Верхняя кромка крепится к стене и герметизируется; цвет согласуется с фасадом до заказа</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э5</span><h3>Водоотвод с кровли</h3><span class="qty">4–5 точек</span></div>
+  <ul>
+    <li>Монтаж водосборных желобов и водосточных труб по проекту</li>
+    <li>Трубы навешиваются <b>после</b> облицовки цоколя: кронштейны крепятся поверх готового камня <span class="tag w">порядок</span></li>
+    <li>До устройства лотков — временный отвод от каждой точки: гофра или шланг на грунт не менее 2 м от дома <span class="tag">критично</span></li>
+  </ul>
+  <div class="note">Если до дождей облицовка не успевает, порядок меняется: трубы вешаются немедленно, узел в углах переделывается позже. <b>Вода опаснее аккуратности узла.</b></div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э6</span><h3>Бордюр отмостки</h3><span class="qty">~52 пог. м</span></div>
+  <ul>
+    <li>Установка по внешнему краю отмостки на бетонную подушку с боковым упором, ~1,3 м³ бетона</li>
+    <li>Верх бордюра — вровень с будущим уровнем плитки или <b>на 5–10 мм ниже</b> <span class="tag">критично</span></li>
+    <li class="no">Бордюр выше уровня плитки не допускается: вдоль него будет запираться вода</li>
+    <li>В месте примыкания дорожки оставляется <b>проём шириной 1,2 м</b> <span class="tag">критично</span></li>
+    <li>Линия проверяется шнуром, просадки и переломы не допускаются; швы заполняются раствором</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э7</span><h3>Дорожка · основание</h3><span class="qty">2,80 × 1,20 м</span></div>
+  <ul>
+    <li>Габарит подобран под модуль плитки: <b>7 рядов по 3 плитки, подрезки нет вообще</b> <span class="tag w">важно</span></li>
+    <li>Внутренний просвет между бордюрами выдерживается <b>1,22–1,23 м</b> с учётом швов 5 мм <span class="tag">критично</span></li>
+    <li>Трасса диагональная, с прямой вставкой 0,4–0,5 м на примыкании к отмостке — стык под прямым углом, без острых клиньев</li>
+    <li>Выемка грунта в корыто на глубину 25–30 см от будущего уровня покрытия</li>
+    <li>Бордюр по обеим сторонам на бетонную подушку, ~6 пог. м</li>
+    <li>Геотекстиль по дну корыта с заводом на бордюр</li>
+    <li>Щебень фракции 20–40 слоями по 8–10 см, каждый слой трамбуется отдельно</li>
+    <li>Верх щебня — <b>на 9–10 см ниже</b> будущего уровня покрытия: резерв под отсев 5 см и плитку 4 см <span class="tag">критично</span></li>
+    <li>Поперечный уклон 2% в сторону газона закладывается на этапе планировки щебня</li>
+    <li class="no">Отсев на этапе основания не укладывается</li>
+    <li>До начала работ проверяется зазор под створкой калитки: покрытие встанет выше нынешнего грунта на 3–5 см</li>
+  </ul>
+  <div class="note">Продольного уклона по трассе нет — три сантиметра на всю длину. Вода отводится <b>поперечным</b> уклоном, перепад 24 мм на ширине 1,2 м.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э8</span><h3>Ремонт дефектов основания</h3><span class="qty">по факту</span></div>
+  <ul>
+    <li>Выполняется только по дефектам, зафиксированным на этапе Э1 или выявленным после зимовки</li>
+    <li>Сквозные трещины расшиваются и заполняются ремонтным составом</li>
+    <li>Пылящий и отслоившийся слой удаляется механически</li>
+    <li>Оплачивается отдельной позицией; в базовую смету входит только резерв</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э9</span><h3>Лотки под водосточные трубы</h3><span class="qty">4–5 шт.</span></div>
+  <ul>
+    <li>В каждой точке сброса — дождеприёмник или бетонный лоток с отводом за пределы отмостки</li>
+    <li>Отметки увязываются с готовым уровнем плитки</li>
+    <li>Выполняется <b>до</b> укладки плитки <span class="tag">порядок</span></li>
+    <li class="no">Штробление готового покрытия под лоток не допускается</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э10</span><h3>Облицовка отмостки</h3><span class="qty">37,22 м²</span></div>
+  <ul>
+    <li>Начало не ранее <b>18.09.2026</b> — 28 суток с даты заливки <span class="tag">критично</span></li>
+    <li>Проверка остаточной влажности плёночным тестом: плёнка 50×50 см на сутки, конденсата быть не должно</li>
+    <li>Очистка основания, удаление цементного молочка и пыли, увлажнение</li>
+    <li>Непосредственно перед укладкой раствора — адгезионный слой цементного молочка</li>
+    <li>Укладка на <b>полусухой цементно-песчаный раствор</b> состава 1:3 (цемент : отсев), марка не ниже М150</li>
+    <li>Уклон формируется <b>слоем раствора</b>: 30 мм у внешнего края, до 44 мм у стены. Уклон 1,5–2% <span class="tag">критично</span></li>
+    <li class="no">Формирование уклона плиточным клеем не допускается</li>
+    <li>Плитка осаживается киянкой, положение контролируется двухметровым правилом</li>
+    <li>Раскладка: непрерывный ряд целых плиток по внешнему краю, добор — у стены</li>
+    <li>Швы 5–8 мм, заполняются сухой смесью 1:3 в два приёма с проливкой водой</li>
+    <li>Деформационные швы на каждом углу дома и далее каждые 2–2,5 м</li>
+    <li>Шов у стены 10 мм: уплотнительный шнур плюс эластичный герметик, герметично</li>
+    <li>Водовыпуски: в шве у бордюра каждые 2 пог. м зазоры 10 мм, заполняются щебнем фракции 2–5 <span class="tag">критично</span></li>
+    <li class="no">Сплошная герметизация шва у бордюра не допускается — вода запрётся в слое раствора</li>
+    <li>Кромка на стыке с площадкой под навесом обрезается ровно и защищается профилем</li>
+    <li>Пешая нагрузка не ранее 3 суток; работы при +5…+30 °C, не под прямым солнцем</li>
+  </ul>
+  <div class="note">Полусухой раствор выводит уклон на горизонтальном основании и служит постелью. Он же <b>развязывает покрытие с основанием</b>: усадочная трещина в бетоне не транслируется в плитку. Дополнительно — ремонтопригодность: отдельную плитку можно снять и переложить.</div>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э11</span><h3>Дорожка · покрытие</h3><span class="qty">3,4 м²</span></div>
+  <ul>
+    <li>Отсев слоем 5 см по утрамбованному щебню, выравнивание с поперечным уклоном 2%</li>
+    <li>Ряды перпендикулярны оси дорожки: 7 рядов по 3 плитки, реза нет</li>
+    <li>Примыкание к отмостке на <b>5–10 мм ниже</b> её плитки, с деформационным швом</li>
+    <li>Покрытие не должно перекрывать водовыпуски бордюра отмостки; при совпадении выпуски смещаются</li>
+    <li>Швы заполняются сухой смесью с проливкой водой</li>
+  </ul>
+</section>
+
+<section class="pos stage">
+  <div class="pos-head"><span class="num">Э12</span><h3>Гидрофобизация покрытий</h3><span class="qty">~41 м²</span></div>
+  <ul>
+    <li>Пропитка отмостки и дорожки в два слоя после схватывания швов</li>
+    <li>Нанесение по сухой поверхности, при температуре не ниже <b>+10 °C</b>, при отсутствии осадков в ближайшие сутки</li>
+    <li>Допускается перенос на весну, если условия не выполняются: покрытие без пропитки зиму переживает</li>
+  </ul>
+</section>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<div class="rule" id="s05"><span>05</span><h2>Чек-лист приёмки</h2></div>
+
+
+<div class="check">
+  <label><input type="checkbox"><span>Э1 · распалубка выполнена без сколов кромки, состояние основания зафиксировано фото с датой</span></label>
+  <label><input type="checkbox"><span>Нижняя кромка облицовки цоколя не ниже 100 мм над текущим уровнем бетона</span></label>
+  <label><input type="checkbox"><span>Цвет облицовки сверен с RAL 1015 и с согласованным образцом</span></label>
+  <label><input type="checkbox"><span>В углах цоколя нет сквозных вертикальных швов, ряды горизонтальны</span></label>
+  <label><input type="checkbox"><span>Швы цоколя расшиты, гидрофобизатор нанесён в два-три слоя</span></label>
+  <label><input type="checkbox"><span>Отлив смонтирован по всему периметру, капельник выступает за плоскость камня, верхняя кромка загерметизирована</span></label>
+  <label><input type="checkbox"><span>Водосточные трубы навешены, от каждой точки сброса есть отвод или лоток</span></label>
+  <label><input type="checkbox"><span>Верх бордюра отмостки не выше будущего уровня плитки; линия ровная по шнуру, просадок нет</span></label>
+  <label><input type="checkbox"><span>В бордюре оставлен проём 1,2 м; внутренний просвет дорожки 1,22–1,23 м</span></label>
+  <label><input type="checkbox"><span>Корыто дорожки: геотекстиль с заводом на бордюр, щебень утрамбован послойно</span></label>
+  <label><input type="checkbox"><span>Верх щебня на 9–10 см ниже будущего уровня покрытия, поперечный уклон 2% просматривается</span></label>
+  <label><input type="checkbox"><span>Зазор под створкой калитки проверен, конфликта с будущим уровнем нет</span></label>
+  <label><input type="checkbox"><span>Уклон отмостки от дома выдержан: правило 2 м и уровень не менее чем в 8 точках</span></label>
+  <label><input type="checkbox"><span>Пролив из шланга: вода уходит от дома, луж не остаётся ни на отмостке, ни на дорожке</span></label>
+  <label><input type="checkbox"><span>Простукивание выборочно 10% плиток — пустот нет, плитка не качается</span></label>
+  <label><input type="checkbox"><span>Просвет под двухметровым правилом не более 3 мм; перепад между смежными плитками не более 1 мм</span></label>
+  <label><input type="checkbox"><span>Швы равномерные, заполнены на полную глубину</span></label>
+  <label><input type="checkbox"><span>Деформационные швы на каждом углу дома и далее каждые 2–2,5 м</span></label>
+  <label><input type="checkbox"><span>Шов у стены сплошной, заполнен герметиком по шнуру, а не раствором</span></label>
+  <label><input type="checkbox"><span>Водовыпуски у бордюра каждые 2 пог. м, заполнены щебнем, не заглушены</span></label>
+  <label><input type="checkbox"><span>Дорожка примыкает к отмостке на 5–10 мм ниже, с деформационным швом; реза нет</span></label>
+  <label><input type="checkbox"><span>Калитка открывается свободно</span></label>
+  <label><input type="checkbox"><span>Гидрофобизатор нанесён на оба покрытия либо перенос на весну согласован письменно</span></label>
+  <label><input type="checkbox"><span>Предъявлен документ на плитку: вибропрессованная, морозостойкость, дата изготовления</span></label>
+  <label><input type="checkbox"><span>Материалы соответствуют образцам; предъявлены чеки</span></label>
+  <label><input type="checkbox"><span>Объект убран, мусор вывезен, остатки материала переданы заказчику</span></label>
+</div>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<div class="rule" id="s06"><span>06</span><h2>Согласовано</h2></div>
+
+
+<dl class="sign">
+  <div><dt>Заказчик · подпись, дата</dt></div>
+  <div><dt>Исполнитель · ФИО, подпись, дата, выбранный вариант</dt></div>
+</dl>
+
+<p class="up"><a href="#top">↑ наверх</a></p>
+
+<footer>ТЗ составлено 24.08.2026 · вариант А две фазы · вариант Б один сезон · Тбилиси</footer>
+
+</div>
+</body>
+</html>
